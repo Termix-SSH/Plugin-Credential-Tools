@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import http from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -78,6 +79,18 @@ describe("key routes", () => {
     expect(result.body.publicKey).toMatch(/^ssh-ed25519 /);
     expect(result.body.privateKey).toContain("PRIVATE KEY");
   });
+
+  it("generates a 4096 bit RSA pair", async () => {
+    const result = await post("/generate-key-pair", {
+      keyType: "ssh-rsa",
+      keySize: 4096,
+    });
+    expect(result.body.keySize).toBe(4096);
+    const parsed = ssh2.utils.parseKey(result.body.privateKey);
+    if (parsed instanceof Error) throw parsed;
+    const key = crypto.createPublicKey(parsed.getPublicPEM());
+    expect(key.asymmetricKeyDetails?.modulusLength).toBe(4096);
+  }, 30000);
 
   it("generates an RSA pair with the asked size", async () => {
     const result = await post("/generate-key-pair", {

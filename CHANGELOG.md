@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0
+
+### Added
+
+- Generate RSA 3072 and RSA 4096 SSH keys
+
 ## 1.2.0
 
 ### Changed
