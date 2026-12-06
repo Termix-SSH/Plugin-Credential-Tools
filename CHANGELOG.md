@@ -6,6 +6,10 @@
 
 - Generate RSA 3072 and RSA 4096 SSH keys
 
+### Fixed
+
+- Deploy key to host did nothing when the plugin had not started yet
+
 ## 1.2.0
 
 ### Changed
