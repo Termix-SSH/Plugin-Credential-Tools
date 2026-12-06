@@ -53,6 +53,8 @@ describe("deploying a key from its row", () => {
     expect((await findAllByText(overlay, /laptop key/)).length).toBeGreaterThan(
       0,
     );
+    // The shell keeps the overlay frame hidden without a dialog or marker.
+    expect(overlay.querySelector("[data-overlay]")).not.toBeNull();
   });
 
   it("opens the dialog when the click comes before the overlay is drawn", async () => {

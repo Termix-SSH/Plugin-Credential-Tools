@@ -8,7 +8,7 @@
 
 ### Fixed
 
-- Deploy key to host did nothing when the plugin had not started yet
+- Deploy key to host opens its dialog again instead of doing nothing
 
 ## 1.2.0
 

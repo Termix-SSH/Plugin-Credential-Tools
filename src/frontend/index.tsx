@@ -52,12 +52,17 @@ export function activate(app: TermixApp): void {
         listeners.delete(setTarget);
       };
     }, []);
+    // The shell only shows the overlay frame while it sees a dialog or this
+    // marker; an InlineView draws into the scope's layer and has neither.
     return (
-      <DeployDialog
-        api={app.api}
-        credential={target}
-        onClose={() => openDeploy(null)}
-      />
+      <>
+        {target && <span data-overlay="" hidden />}
+        <DeployDialog
+          api={app.api}
+          credential={target}
+          onClose={() => openDeploy(null)}
+        />
+      </>
     );
   }
 
