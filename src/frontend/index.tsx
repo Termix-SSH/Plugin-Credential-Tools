@@ -34,25 +34,35 @@ export function activate(app: TermixApp): void {
     return useAllowed() ? <>{children}</> : null;
   }
 
-  const listeners = new Set<(target: DeployTarget) => void>();
-  const openDeploy = (target: DeployTarget) => {
+  // A click can start the frame, so the action may run before the overlay
+  // is drawn. The overlay picks up the last request when it mounts.
+  let current: DeployTarget | null = null;
+  const listeners = new Set<(target: DeployTarget | null) => void>();
+  const openDeploy = (target: DeployTarget | null) => {
+    current = target;
     for (const listener of listeners) listener(target);
   };
 
   function DeployHost() {
-    const [target, setTarget] = useState<DeployTarget | null>(null);
+    const [target, setTarget] = useState<DeployTarget | null>(current);
     useEffect(() => {
       listeners.add(setTarget);
+      setTarget(current);
       return () => {
         listeners.delete(setTarget);
       };
     }, []);
+    // The shell only shows the overlay frame while it sees a dialog or this
+    // marker; an InlineView draws into the scope's layer and has neither.
     return (
-      <DeployDialog
-        api={app.api}
-        credential={target}
-        onClose={() => setTarget(null)}
-      />
+      <>
+        {target && <span data-overlay="" hidden />}
+        <DeployDialog
+          api={app.api}
+          credential={target}
+          onClose={() => openDeploy(null)}
+        />
+      </>
     );
   }
 

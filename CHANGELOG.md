@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.3.0
+
+### Added
+
+- Generate RSA 3072 and RSA 4096 SSH keys
+
+### Fixed
+
+- Deploy key to host opens its dialog again instead of doing nothing
+
 ## 1.2.0
 
 ### Changed

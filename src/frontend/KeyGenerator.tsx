@@ -8,10 +8,12 @@ import { Button, getErrorMessage } from "@termix-ssh/plugin-sdk/ui";
 
 type KeyType = "ssh-ed25519" | "ssh-rsa" | "ecdsa-sha2-nistp256";
 
-const OPTIONS: Array<{ label: string; type: KeyType; bits?: number }> = [
+export const OPTIONS: Array<{ label: string; type: KeyType; bits?: number }> = [
   { label: "Ed25519", type: "ssh-ed25519" },
   { label: "ECDSA (nistp256)", type: "ecdsa-sha2-nistp256" },
   { label: "RSA (2048)", type: "ssh-rsa", bits: 2048 },
+  { label: "RSA (3072)", type: "ssh-rsa", bits: 3072 },
+  { label: "RSA (4096)", type: "ssh-rsa", bits: 4096 },
 ];
 
 interface GenerateResponse {

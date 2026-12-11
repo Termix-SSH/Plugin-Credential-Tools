@@ -53,5 +53,21 @@ describe("deploying a key from its row", () => {
     expect((await findAllByText(overlay, /laptop key/)).length).toBeGreaterThan(
       0,
     );
+    // The shell keeps the overlay frame hidden without a dialog or marker.
+    expect(overlay.querySelector("[data-overlay]")).not.toBeNull();
+  });
+
+  it("opens the dialog when the click comes before the overlay is drawn", async () => {
+    const { invokeAction } = await import("@termix-ssh/plugin-sdk/frontend");
+    const { findAllByText } = await import("@testing-library/react");
+    rendered = await renderWithApp(plugin, { manifest, locales });
+    await invokeAction("credential-tools.deploy", {
+      id: 7,
+      name: "server key",
+    });
+    const overlay = rendered.renderSlot("shell.overlay");
+    expect((await findAllByText(overlay, /server key/)).length).toBeGreaterThan(
+      0,
+    );
   });
 });
